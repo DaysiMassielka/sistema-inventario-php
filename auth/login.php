@@ -48,18 +48,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar Sesión - Sistema de Inventario</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
+
 <body class="auth-page">
 
     <div class="auth-card">
         <h2>🔐 Iniciar Sesión</h2>
         <p class="subtitle">Sistema de Gestión de Inventario</p>
-        
+
         <hr class="divider">
 
         <?php if (!empty($error)): ?>
@@ -69,12 +71,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <form action="login.php" method="POST">
             <div class="form-group">
                 <label class="form-label">Correo Electrónico:</label>
-                <input type="email" name="email" required class="form-control" placeholder="usuario@ejemplo.com">
+                <input type="email" name="email" value="" required class="form-control" placeholder="tu@correo.com" autocomplete="off">
             </div>
 
             <div class="form-group">
                 <label class="form-label">Contraseña:</label>
-                <input type="password" name="password" required class="form-control" placeholder="••••••••">
+                <input type="password" name="password" value="" required class="form-control" placeholder="********" autocomplete="new-password">
             </div>
 
             <button type="submit" class="btn-submit">Iniciar Sesión</button>
@@ -88,4 +90,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 
 </body>
+
 </html>
