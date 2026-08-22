@@ -62,10 +62,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h2>🔐 Iniciar Sesión</h2>
         <p class="subtitle">Sistema de Gestión de Inventario</p>
 
-        <hr class="divider">
+       <hr class="divider">
 
+        <!-- Alerta de Error (si las credenciales fallan) -->
         <?php if (!empty($error)): ?>
             <div class="alert-danger" style="margin-bottom: 15px; text-align: left;"><?php echo htmlspecialchars($error); ?></div>
+        <?php endif; ?>
+
+        <!-- Alerta de Éxito (cuando viene de registrarse correctamente) -->
+        <?php if (isset($_GET['msg']) && $_GET['msg'] == 'registrado'): ?>
+            <div class="alert-success" style="background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; padding: 10px; border-radius: 5px; margin-bottom: 15px; text-align: left; font-size: 0.9rem;">
+                ✅ ¡Usuario registrado satisfactoriamente! Ya puedes iniciar sesión.
+            </div>
         <?php endif; ?>
 
         <form action="login.php" method="POST">
